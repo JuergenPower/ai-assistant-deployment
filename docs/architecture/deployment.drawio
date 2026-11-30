@@ -1,0 +1,93 @@
+<mxfile host="Electron">
+  <diagram name="Seite-1" id="AiXoJz58eOEydH3BP1Zt">
+    <mxGraphModel dx="2087" dy="711" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="60fvtN92rF4JOnw-ghbK-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="190" width="240" x="300" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="" vertex="1">
+          <mxGeometry height="190" width="240" x="300" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Linux Server" vertex="1">
+          <mxGeometry height="30" width="80" x="380" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-3" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="docker-compose.prod.yml" vertex="1">
+          <mxGeometry height="80" width="200" x="320" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-12" edge="1" parent="1" source="60fvtN92rF4JOnw-ghbK-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="60fvtN92rF4JOnw-ghbK-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-17" connectable="0" parent="60fvtN92rF4JOnw-ghbK-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="image pull" vertex="1">
+          <mxGeometry relative="1" x="-0.3231" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-26" edge="1" parent="1" source="60fvtN92rF4JOnw-ghbK-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="60fvtN92rF4JOnw-ghbK-24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-27" connectable="0" parent="60fvtN92rF4JOnw-ghbK-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="image pull / local build" vertex="1">
+          <mxGeometry relative="1" x="0.4588" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;" value="GitHub Container Registry" vertex="1">
+          <mxGeometry height="60" width="140" x="50" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-20" edge="1" parent="1" source="60fvtN92rF4JOnw-ghbK-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="60fvtN92rF4JOnw-ghbK-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#b1ddf0;strokeColor=#10739e;" value="ai-assistant-frontend" vertex="1">
+          <mxGeometry height="60" width="120" x="-20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-21" edge="1" parent="1" source="60fvtN92rF4JOnw-ghbK-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="60fvtN92rF4JOnw-ghbK-4">
+          <mxGeometry relative="1" x="0.0815" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="140" />
+              <mxPoint x="120" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#b1ddf0;strokeColor=#10739e;" value="ai-assistant-backend" vertex="1">
+          <mxGeometry height="60" width="120" x="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-14" edge="1" parent="1" source="60fvtN92rF4JOnw-ghbK-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="60fvtN92rF4JOnw-ghbK-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-18" connectable="0" parent="60fvtN92rF4JOnw-ghbK-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="image pull" vertex="1">
+          <mxGeometry relative="1" x="-0.0909" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;" value="docker hub&lt;div&gt;(Caddy)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="140" x="630" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-16" edge="1" parent="1" source="60fvtN92rF4JOnw-ghbK-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="60fvtN92rF4JOnw-ghbK-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-19" connectable="0" parent="60fvtN92rF4JOnw-ghbK-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="scp / ssh" vertex="1">
+          <mxGeometry relative="1" x="-0.6" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-25" edge="1" parent="1" source="60fvtN92rF4JOnw-ghbK-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="60fvtN92rF4JOnw-ghbK-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#b1ddf0;strokeColor=#10739e;" value="ai-assistant-depolyment" vertex="1">
+          <mxGeometry height="60" width="120" x="360" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Dev PC" vertex="1">
+          <mxGeometry height="30" width="80" x="380" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="60fvtN92rF4JOnw-ghbK-24" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="docker-compose.dev.yml" vertex="1">
+          <mxGeometry height="80" width="200" x="320" y="485" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
