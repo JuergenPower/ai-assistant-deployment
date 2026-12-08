@@ -40,9 +40,25 @@ Google und auch Microsoft bieten ihre APIs seltsamerweise nicht mehr an.
 
 Im Frontend sollen sichtbar sein:
 
-- Workflow Infos: Was ist bei einer Anfrage konkret passiert
+- Workflow-Infos: Was ist bei einer Anfrage konkret passiert
+	- LangSmith zeichnet den Trace für Debugging und spätere Analyse auf
+	- Den Live-Status eines laufenden Workflows liefert das Backend selbst, zum Beispiel per SSE oder WebSocket
+	- Request-/Run-ID mit dem zugehörigen LangSmith-Trace verknüpfen
 - Aggregierte Kosten Infos: Aggregierte Kosten aller APIs
-	- OpenAI API Kosten
-	- Tavily Credit Usage
-	
-In einem ersten Schritt wird untersucht ob und inwiefern LangSmith hier einzahlen kann.
+	- OpenAI: Token-Nutzung und Kosten pro Modellaufruf in LangSmith erfassen und die Genauigkeit prüfen
+	- Tavily: Credit-Nutzung im Backend erfassen und mit den OpenAI-Kosten aggregieren
+
+## Monitoring Lösung
+
+Einige Optionen wurden recherchiert:
+
+- LangSmith
+	- Self-hosted (nur in der teuren Enterprise-Version)
+	- Cloud
+- Langfuse
+	- Self-hosted (braucht zu viele Ressourcen)
+	- Cloud
+- OpenTelemetry (viel größerer Aufwand)
+
+
+=> Start mit der naheliegenden LangSmith-Cloud-Lösung
