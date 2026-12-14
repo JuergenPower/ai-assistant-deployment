@@ -48,6 +48,16 @@ Im Frontend sollen sichtbar sein:
 	- OpenAI: Token-Nutzung und Kosten pro Modellaufruf in LangSmith erfassen und die Genauigkeit prüfen
 	- Tavily: Credit-Nutzung im Backend erfassen und mit den OpenAI-Kosten aggregieren
 
+Ergenis:
+
+- Workflow-Infos: Was ist bei einer Anfrage konkret passiert
+	- Die LangSmith Infos dienen eher als tiefe Einblicke für Debugging und Monitoring
+	- Die Workflow Übersicht speist sich nicht aus LangSmith
+	- Die Workflow Infos für unser Frontend werden beim Run selbst erstellt und direkt mit der response zurückgeschickt
+- Aggregierte Kosten Infos: Aggregierte Kosten aller APIs
+	- Wir verwenden keine Kostenschätzung sondern greifen direkt auf die entsprechenden usage API endpoints zu
+	- Insbesondere bei Tavily liefert der endpoint leider nur Stände von vor etwa einer Stunde
+
 ## Monitoring Lösung
 
 Einige Optionen wurden recherchiert:

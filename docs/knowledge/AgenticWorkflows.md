@@ -68,6 +68,110 @@ Das Backend ergänzt also jede Anfrage um mögliche Toolaufrufe. Das LLM entsche
 der verfügbarenb Tools nutzen möchte. Ist das der Fall, führt das Backend den Toolaufruf aus und fügt das Ergebnis dem Kontext zur 
 Bearbeitung durch den nächsten LLM Request hinzu. => NICHT DAS LLM SELBST FÜHRT DEN TOOLAUFRUF AUS!
 
+#### Tool Calling in OpenAI API
+
+Das LLM kennt unsere Tools nicht automatisch. Wir müssen sie bei jedem relevanten API-Aufruf als Teil des Requests übergeben.
+
+Die OpenAI API bietet dafür den Parameter tools.
+
+Vereinfacht sieht das so aus:
+
+``` Python
+response = client.responses.create(
+    model="gpt-5.2",
+    input="Was sind die aktuellen Entwicklungen bei LangGraph?",
+    tools=[
+        {
+            "type": "function",
+            "name": "web_search",
+            "description": "Search the web for current information.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "The search query"
+                    }
+                },
+                "required": ["query"],
+                "additionalProperties": False
+            },
+            "strict": True
+        }
+    ]
+)
+```
+
+Hält das LLM einen Toolaufruf für sinnvoll, wird es einen sog. "Function Call" zurückgeben:
+
+``` JSON
+{
+    "type": "function_call",
+    "name": "web_search",
+    "arguments": "{\"query\":\"LangGraph latest developments\"}",
+    "call_id": "call_123"
+}
+```
+
+Die Anwendung führt den "Function Call" aus und liefert das Ergebnis zusammen mit dem bisherigen Kontext zurück an das Modell:
+
+``` Python
+response = client.responses.create(
+    model="gpt-5.2",
+    previous_response_id=response.id,
+    input=[
+        {
+            "type": "function_call_output",
+            "call_id": "call_123",
+            "output": "Found 5 relevant articles..."
+        }
+    ]
+)
+```
+
+#### Structured Output 
+
+Structured Outputs ermöglichen es, das Ausgabeformat eines LLM durch ein JSON Schema verbindlich vorzugeben.
+
+Funktionsweise:
+
+- Das JSON Schema wird über text.format an die OpenAI Responses API übergeben.
+- Mit strict: true wird die Generierung durch Constrained Decoding auf schema-konforme Ausgaben eingeschränkt.
+- Die Einhaltung des Schemas wird damit technisch sichergestellt, statt lediglich vom Modell angefordert.
+- Die fachliche Korrektheit der Inhalte wird dadurch nicht garantiert und muss gegebenenfalls separat geprüft werden.
+
+Beispielaufruf:
+
+``` Python
+response = client.responses.create(
+    model="gpt-5.2",
+    input="Benötigt die Frage eine Websuche?",
+    text={
+        "format": {
+            "type": "json_schema",
+            "name": "search_decision",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "requires_search": {"type": "boolean"},
+                    "reason": {"type": "string"}
+                },
+                "required": ["requires_search", "reason"],
+                "additionalProperties": False
+            },
+            "strict": True
+        }
+    }
+)
+```
+
+Typische Anwendungsfälle:
+
+- Request Classification und Intent Detection
+- Agent Routing und Workflow-Steuerung
+- Information Extraction
+- Strukturierte Evaluation von LLM-Ausgaben
+
 ### Agentic Loop
 
 Die Agentic Loop besteht darin, dass das LLM bei jeder Anfrage entscheidet ob die Informationen ausreichen um die Aufgabe zu bearbeiten oder ob weitere 
