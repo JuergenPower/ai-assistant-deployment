@@ -9,6 +9,18 @@ If the image rebuild does not work as expected:
 
 `docker compose -f docker-compose.dev.yml up --build --force-recreate`
 
+### Database Migration
+
+`docker compose -f docker-compose.dev.yml exec -it backend python -m alembic upgrade head`
+`
+### Admin User Creation
+
+`docker compose -f docker-compose.dev.yml exec -it backend python -m create_admin`
+
+### User Creation
+
+`docker compose -f docker-compose.dev.yml  exec -it backend python -m create_user`
+
 ## Server Deployment
 
 1. Run deployment workflows => new docker images
@@ -16,3 +28,15 @@ If the image rebuild does not work as expected:
 3. `sudo chmod 600 /opt/ai-investigation-assistant/.env` (.env based on .env example from the backend repository)
 4. `sudo docker compose -f docker-compose.prod.yml pull`
 5. `sudo docker compose -f docker-compose.prod.yml up -d`
+
+### Database Migration
+
+`docker compose -f docker-compose.prod.yml  exec -it backend python -m alembic upgrade head`
+
+### Admin User Creation
+
+`docker compose -f docker-compose.prod.yml exec -it backend python -m create_admin`
+
+### User Creation
+
+`docker compose -f docker-compose.prod.yml exec -it backend python -m create_user`
