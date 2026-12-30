@@ -4,6 +4,9 @@ services:
       context: ./ai-assistant-backend
     env_file:
       - .env
+    depends_on:
+      db:
+        condition: service_healthy
     healthcheck:
       test:
         - CMD
@@ -26,3 +29,20 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: applied_ai_lab
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d applied_ai_lab"]
+      interval: 60s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres_data:
