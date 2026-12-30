@@ -12,14 +12,14 @@ If the image rebuild does not work as expected:
 ### Database Migration
 
 `docker compose -f docker-compose.dev.yml exec -it backend python -m alembic upgrade head`
-`
+
 ### Admin User Creation
 
-`docker compose -f docker-compose.dev.yml exec -it backend python -m create_admin`
+`docker compose -f docker-compose.dev.yml exec -it backend python -m auth.create_admin`
 
 ### User Creation
 
-`docker compose -f docker-compose.dev.yml  exec -it backend python -m create_user`
+`docker compose -f docker-compose.dev.yml  exec -it backend python -m auth.create_user`
 
 ## Server Deployment
 
@@ -35,8 +35,8 @@ If the image rebuild does not work as expected:
 
 ### Admin User Creation
 
-`docker compose -f docker-compose.prod.yml exec -it backend python -m create_admin`
+`docker compose -f docker-compose.prod.yml exec -it backend python -m auth.create_admin`
 
 ### User Creation
 
-`docker compose -f docker-compose.prod.yml exec -it backend python -m create_user`
+`docker compose -f docker-compose.prod.yml exec -it backend python -m auth.create_user`
