@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Seite-1" id="SUpxeOrzY5bSopNiuEux">
-    <mxGraphModel dx="1414" dy="841" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1398" dy="825" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -30,7 +30,20 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="6OtPExgtsA8jItjXuKSn-2" edge="1" parent="1" source="UHc7qL4X3k9ENep4nPx4-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="6OtPExgtsA8jItjXuKSn-1">
-          <mxGeometry relative="1" as="geometry" />
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="254" />
+              <mxPoint x="690" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29QKdewRID4i9VTrYJ3P-2" edge="1" parent="1" source="UHc7qL4X3k9ENep4nPx4-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="29QKdewRID4i9VTrYJ3P-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="254" />
+              <mxPoint x="690" y="350" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="UHc7qL4X3k9ENep4nPx4-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Backend (FastAPI)" vertex="1">
           <mxGeometry height="140" width="190" x="446" y="184" as="geometry" />
@@ -63,7 +76,10 @@
           <mxGeometry height="30" width="120" x="354" y="470" as="geometry" />
         </mxCell>
         <mxCell id="6OtPExgtsA8jItjXuKSn-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1ba1e2;strokeColor=#006EAF;fontColor=#ffffff;" value="web search &lt;br&gt;(Tavily API)" vertex="1">
-          <mxGeometry height="100" width="130" x="690" y="204" as="geometry" />
+          <mxGeometry height="100" width="107" x="720" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="29QKdewRID4i9VTrYJ3P-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1ba1e2;strokeColor=#006EAF;fontColor=#ffffff;" value="paper_search (OpenAlex API)" vertex="1">
+          <mxGeometry height="100" width="107" x="720" y="300" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
