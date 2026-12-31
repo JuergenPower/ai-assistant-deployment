@@ -25,9 +25,11 @@ If the image rebuild does not work as expected:
 
 1. Run deployment workflows => new docker images
 2. `scp docker-compose.prod.yml Caddyfile .env admin@85.215.189.16:/opt/ai-investigation-assistant/`
-3. `sudo chmod 600 /opt/ai-investigation-assistant/.env` (.env based on .env example from the backend repository)
-4. `sudo docker compose -f docker-compose.prod.yml pull`
-5. `sudo docker compose -f docker-compose.prod.yml up -d`
+3. `ssh admin@85.215.189.16`
+4. `sudo chmod 600 /opt/ai-investigation-assistant/.env` (.env based on .env example from the backend repository)
+5. `cd /opt/ai-investigation-assistant`
+6. `sudo docker compose -f docker-compose.prod.yml pull`
+7. `sudo docker compose -f docker-compose.prod.yml up -d`
 
 ### Database Migration
 
