@@ -108,3 +108,179 @@ Phase 4 ist abgeschlossen, wenn:
 - SQLAlchemy: Etabliert, direktes SQL auch noch möglich
 - Alembic: Bietet sich in der Kombination mit SQLAlchemy an
 - psycopg 3: wird aktiv weiterentwickelt, unterstützt synchron/asynchron, wird von SQLAlchemy direkt unterstützt
+
+### Initiale Überlegungen zur Datenstruktur
+
+Hier wird nur der Plan vor der Umsetzung dokumentiert. Die einzig wahre Quelle wird der Code, dieser Plan wird nicht aktualisiert!
+
+#### 1. Users und Sessions
+
+Benutzertabelle für Authentifizierung, Benutzerverwaltung und Sessionhandling:
+
+- id
+- username
+- password_hash
+- is_active
+- is_admin
+- current_preferences_id
+- created_at
+
+Dazu noch eine Session Tabelle:
+
+- id
+- user_id
+- session_token_hash
+- csrf_token
+- expires_at
+- created_at
+
+#### 2. Briefings
+
+Speichert die erzeugten Briefings.
+
+| Field | Description |
+|---|---|
+| `id` | Primary Key |
+| `user_id` | Foreign Key → users |
+| `preferences_id` | Foreign Key → preferences |
+| `workflow_id` | Foreign Key → workflows, UNIQUE |
+| `title` | Titel des Briefings |
+| `created_at` | Erstellungszeitpunkt |
+| `period_start` | Beginn des recherchierten Zeitraums |
+| `period_end` | Ende des recherchierten Zeitraums |
+
+Ein Briefing gehört genau einem User und entsteht aus genau einem Workflow.
+
+Ein Briefing kann mehrere Artikel enthalten.
+
+#### 3. Preferences
+
+Speichert die bei der Erstellung verwendeten Nutzerpräferenzen.
+
+| Field | Description |
+|---|---|
+| `id` | Primary Key |
+| `user_id` | Foreign Key → users |
+| `content` | Freitextbeschreibung der gewünschten Briefing-Inhalte |
+
+Die Preferences werden als Snapshot pro Briefing gespeichert. Dadurch bleibt nachvollziehbar, mit welchen Einstellungen ein Briefing erzeugt wurde.
+
+#### 4. Articles
+
+Speichert die einzelnen Artikel eines Briefings.
+
+| Field | Description |
+|---|---|
+| `id` | Primary Key |
+| `briefing_id` | Foreign Key → briefings |
+| `title` | Überschrift des Artikels |
+| `content` | Vollständiger Artikeltext |
+
+Ein Briefing enthält mehrere Articles. Jeder Article gehört genau einem Briefing.
+
+Die Articles sollen langfristig auch als Input für RAG dienen. RAG-spezifische Daten wie Chunks und Embeddings werden zu einem späteren Zeitpunkt modelliert.
+
+#### 5. Sources
+
+Speichert die Quellen, auf denen ein Artikel basiert.
+
+| Field | Description |
+|---|---|
+| `id` | Primary Key |
+| `article_id` | Foreign Key → articles |
+| `url` | URL der Quelle |
+| `title` | Titel der Quelle |
+| `publisher` | Herausgeber bzw. Website |
+| `published_at` | Veröffentlichungsdatum, optional |
+
+Jeder Article kann mehrere Sources besitzen. Jede Source gehört genau einem Article.
+
+Sources werden zunächst nicht global wiederverwendet oder dedupliziert. Auch wenn dieselbe Quelle in mehreren Artikeln verwendet wird, wird sie jeweils neu gespeichert.
+
+#### 6. Workflows
+
+Speichert die Ausführungen des Briefing-Generierungsprozesses.
+
+| Field | Description |
+|---|---|
+| `id` | Primary Key |
+| `user_id` | Foreign Key → users |
+| `status` | Workflow-Status |
+| `started_at` | Startzeitpunkt |
+| `finished_at` | Abschlusszeitpunkt, optional |
+| `steps` | JSONB – Liste der Workflow Steps |
+
+Mögliche Workflow-Statuswerte:
+
+- `pending`
+- `running`
+- `completed`
+- `failed`
+
+Ein Workflow gehört genau einem User. Er kann ohne Briefing existieren, beispielsweise wenn die Ausführung noch läuft oder fehlgeschlagen ist.
+
+Ein erfolgreich abgeschlossener Workflow erzeugt maximal ein Briefing.
+
+##### JSONB: Workflow Steps
+
+Die Steps werden als JSON-Array in der Spalte `steps` gespeichert.
+
+```json
+[
+  {
+    "node": "research",
+    "message": "Research completed",
+    "status": "ok"
+  },
+  {
+    "node": "article_writer",
+    "message": "Article generation failed",
+    "status": "error"
+  }
+]
+```
+
+Struktur eines einzelnen Steps:
+
+| Field | Type | Description |
+|---|---|---|
+| `node` | string | Name des Workflow-Nodes |
+| `message` | string | Beschreibung bzw. Ergebnis des Steps |
+| `status` | `"ok" \| "error"` | Ausführungsstatus |
+
+Die Reihenfolge ergibt sich aus der Position im JSON-Array.
+
+Workflow Steps werden nach Abschluss der Workflow-Ausführung gesammelt persistiert. Eine laufende Aktualisierung einzelner Steps ist nicht vorgesehen.
+
+---
+
+#### Entity Relationships
+
+| Relationship | Cardinality |
+|---|---|
+| User → Briefings | 1:n |
+| User → Workflows | 1:n |
+| Briefing → Workflow | n:1, pro Briefing verpflichtend |
+| Workflow → Briefing | 0:1 |
+| Briefing → Preferences | 1:1 |
+| Briefing → Articles | 1:n |
+| Article → Sources | 1:n |
+
+#### Deletion Behavior
+
+Abhängige Datensätze werden beim Löschen ihres übergeordneten Datensatzes kaskadierend gelöscht.
+
+- User löschen → zugehörige Briefings und Workflows und Preferences löschen.
+- Briefing löschen → zugehörige Articles, Sources löschen.
+- Workflow löschen → zugehörige Briefing-Daten und Workflow Steps löschen.
+
+Workflow Steps werden als JSONB zusammen mit dem Workflow-Datensatz gelöscht.
+
+#### Design Principles
+
+- Relationale Tabellen für fachlich eigenständige Datenobjekte.
+- JSONB für die kompakte Speicherung der Workflow Steps.
+- Keine vorzeitige Modellierung zukünftiger RAG-Funktionalität.
+- Keine Wiederverwendung von existierenden Sources.
+- Preferences als Freitext statt eines starren Feldkatalogs.
+- Kaskadierendes Löschen abhängiger Datensätze (Achtung: keine Preferences löschen die "current preferences" eines Nutzers sind, außer Nutzer wird gelöscht).
